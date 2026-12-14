@@ -122,7 +122,7 @@ function action(name:string) {
     case 'horn':
       if(!audio.enabled)setSound(true)
       audio.announce(stationNames[sceneIndex])
-      hud.notify('Stesen berikutnya... '+stationNames[sceneIndex]+'!','horn')
+      hud.notify('Next station: '+stationNames[sceneIndex],'horn')
       break
     case 'sound':setSound(!audio.enabled);break
     case 'hide':case 'show':

@@ -100,8 +100,11 @@ export class RailAudio {
     clearTimeout(this.speechTimer)
     window.speechSynthesis.cancel()
     this.speechTimer=window.setTimeout(()=>{
-      const voice=new SpeechSynthesisUtterance('Stesen berikutnya... '+(place==='KLCC'?'K L C C':place))
-      voice.lang='ms-MY'
+      const station=place==='KLCC'?'K L C C':place.replace(/^KL /,'K L ')
+      const voice=new SpeechSynthesisUtterance('Next station: '+station)
+      const english=speechSynthesis.getVoices().filter(v=>/^en(-|$)/i.test(v.lang))
+      voice.voice=english.find(v=>v.lang==='en-MY')??english[0]??null
+      voice.lang=voice.voice?.lang??'en-GB'
       voice.rate=.97;voice.volume=.8
       speechSynthesis.speak(voice)
     },1510)
